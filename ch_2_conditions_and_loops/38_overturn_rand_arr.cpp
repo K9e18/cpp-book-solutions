@@ -3,14 +3,14 @@
 
 
 int main() {
+    const int border = 5;
     std::random_device rd;
     std::mt19937 gen(rd());
-    std::uniform_int_distribution<> distr(0, 10); // random num between 0 and 10
+    std::uniform_int_distribution<> distr(0, border); // random num between 0 and 10
 
-    const int size = 10; // size of array
+    const int size = border; // size of array
     int rand_nums[size];
-
-    int i, t;
+    int over_turned_arr[size];
 
     std::cout << "Array of random nums before overturning:\n| ";
     for (int &num : rand_nums) {
@@ -20,16 +20,13 @@ int main() {
     std::cout << '\n';
 
     std::cout << "\nArray after overturning:\n| ";
-    for (int j=0; j<size; j++) {
-        for (i=0; i < size; i++) {
-            t = rand_nums[i+1];
-            rand_nums[i+1] = rand_nums[i];
-            rand_nums[i] = t;
-        }
+    int i, t;
+    for (i = size-1, t = 0; i >= 0; i--, t++) {
+        over_turned_arr[t] = rand_nums[i];
     }
 
     // printing overturning array
-    for (int num : rand_nums) {
+    for (int num : over_turned_arr) {
         std::cout << num << " | ";
     }
     std::cout << '\n';
