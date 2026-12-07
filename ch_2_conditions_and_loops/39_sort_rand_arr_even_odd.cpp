@@ -27,10 +27,20 @@ int main() {
     }
 
     int odd_nums[num_of_odd_nums];
-    int even_nums[size - num_of_odd_nums];
 
+    int num_of_even_nums = size - num_of_odd_nums;
+    int even_nums[num_of_even_nums];
 
-    for (int num : rand_nums) 
+    for (int i = 0; i < num_of_odd_nums; ) {
+        if (rand_nums[i] % 2 == 1) {
+            even_nums[i] = rand_nums[i];
+            i++;
+        }
+    }
+
+    for (int i = 0; i < )
+
+    for (int num : rand_nums)
         std::cout << num << " | ";
 
     std::cout << '\n';
